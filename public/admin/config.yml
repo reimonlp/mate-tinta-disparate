@@ -6,6 +6,8 @@ backend:
   name: github
   repo: reimonlp/mate-tinta-disparate
   branch: main
+  base_url: https://REPLACE-WITH-YOUR-WORKER.workers.dev
+  site_id: mate-tinta-disparate
   commit_messages:
     create: 'CMS: crear {{collection}} "{{slug}}"'
     update: 'CMS: editar {{collection}} "{{slug}}"'

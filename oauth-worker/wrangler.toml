@@ -1,0 +1,7 @@
+name = "mate-tinta-disparate-cms-auth"
+main = "src/index.js"
+compatibility_date = "2026-12-05"
+
+# Secrets (configurar con `wrangler secret put`):
+#   GITHUB_CLIENT_ID
+#   GITHUB_CLIENT_SECRET
