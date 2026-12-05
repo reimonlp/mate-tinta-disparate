@@ -1,0 +1,16 @@
+despliegue
+documento
+estructura
+navegacion
+coordinacion
+galeria
+dudas
+encuentros
+inscripcion
+comunidad
+pie
+admin
+oauth-auth
+oauth-callback
+diseno
+sincronizacion

@@ -72,13 +72,99 @@ D5 (2026-12-05, usuario): Se permite rediseño visual con la paleta de colores a
 
 ## Artifacts
 
+- Gherkin: `features/despliegue.feature` (S1, S2, S3, S4, S5), `features/documento.feature` (S6), `features/estructura.feature` (S7, S8, S9), `features/navegacion.feature` (S10, S11, S12), `features/coordinacion.feature` (S13), `features/galeria.feature` (S14, S15), `features/dudas.feature` (S16), `features/encuentros.feature` (S17), `features/inscripcion.feature` (S18), `features/comunidad.feature` (S19, S42), `features/pie.feature` (S20), `features/admin.feature` (S21, S22, S23, S24, S25, S26, S45), `features/oauth-auth.feature` (S27, S28, S29, S46), `features/oauth-callback.feature` (S30, S31, S32, S33, S34), `features/diseno.feature` (S35, S36, S37, S38, S39, S40, S41), `features/sincronizacion.feature` (S43, S44, S47, S48)
+- QA: `qa/refactor-completo.md`
+- Totales: 16 features, 93 escenarios, 185 formas de paso distintas.
+
+### Cobertura (S# ↔ escenarios)
+
+| Spec | Escenarios |
+|------|------------|
+| S1 | Despliegue 1, 2 |
+| S2 | Despliegue 3 |
+| S3 | Despliegue 4 |
+| S4 | Despliegue 5, 6 |
+| S5 | Despliegue 7, 8 |
+| S6 | Documento 1 |
+| S7 | Estructura 1, 2 |
+| S8 | Estructura 3 |
+| S9 | Estructura 4, 5 |
+| S10 | Navegación 1, 2, 3 |
+| S11 | Navegación 4, 5, 6 |
+| S12 | Navegación 7 |
+| S13 | Coordinación 1, 2, 3, 4 |
+| S14 | Galería 1, 2, 3 |
+| S15 | Galería 4, 5, 6, 7 |
+| S16 | Dudas 1, 2, 3, 4 |
+| S17 | Encuentros 1, 2, 3 |
+| S18 | Inscripción 1, 2 |
+| S19 | Comunidad 1, 2, 3, 4, 5 |
+| S20 | Pie 1, 2 |
+| S21 | Admin 1 |
+| S22 | Admin 2 |
+| S23 | Admin 3 |
+| S24 | Admin 4 |
+| S25 | Admin 5 |
+| S26 | Admin 6 |
+| S27 | OAuth auth 1, 2 |
+| S28 | OAuth auth 3, 4 |
+| S29 | OAuth auth 5, 6, 7 |
+| S30 | OAuth callback 1 |
+| S31 | OAuth callback 2, 3 |
+| S32 | OAuth callback 4 |
+| S33 | OAuth callback 5, 6 |
+| S34 | OAuth callback 7, 8, 9, 10 |
+| S35 | Diseño 1, 2 |
+| S36 | Diseño 3 |
+| S37 | Diseño 4 |
+| S38 | Diseño 5, 6 |
+| S39 | Diseño 7 |
+| S40 | Diseño 8, 9 |
+| S41 | Diseño 10 |
+| S42 | Comunidad 6 |
+| S43 | Sincronización 1, 2, 3 |
+| S44 | Sincronización 7, 8 |
+| S45 | Admin 7 |
+| S46 | OAuth auth 8 |
+| S47 | Sincronización 4, 5, 6 |
+| S48 | Sincronización 9 |
+
 ### Traceability (@s ↔ test)
 
 ## core
-Allowed edits:
+
+- **Allowed edits**: `astro.config.mjs`, `scripts/check-build.mjs`, `.github/workflows/deploy.yml`, `src/content.config.ts`, `src/pages/index.astro`, `src/layouts/Layout.astro`, `public/admin/config.yml`, `public/admin/index.html`, `oauth-worker/src/index.js`
+- **Notes**: el comportamiento de sitio, admin y Worker ya existe (baseline D3): core corrige solo lo que un escenario deje en rojo y deja el comportamiento nuevo de R-VIS-08 (el bucle de reseñas avanza el ancho de un juego completo para cualquier cantidad, sin constantes fijas para tres tarjetas) en la lógica y el `<script>` de `src/pages/index.astro`. `src/pages/index.astro` y `src/layouts/Layout.astro` los comparte con ui, que corre después: core toca datos, lógica, `<script>` y metadatos del documento; ui toca marcado y estilos. El Worker no cambia de contrato (R-SYN-06). En R-OAU-08 el escape del JSON es `<` reemplazado por `\u003c`.
 
 ## acceptance
-Allowed edits:
+
+- **Allowed edits**: `acceptance/`, `vitest.config.ts`, `package.json`, `package-lock.json`, `tsconfig.json`, `docs/pipeline/pendientes.txt`
+- **Features to connect**: `features/despliegue.feature`, `features/documento.feature`, `features/estructura.feature`, `features/navegacion.feature`, `features/coordinacion.feature`, `features/galeria.feature`, `features/dudas.feature`, `features/encuentros.feature`, `features/inscripcion.feature`, `features/comunidad.feature`, `features/pie.feature`, `features/admin.feature`, `features/oauth-auth.feature`, `features/oauth-callback.feature`, `features/diseno.feature`, `features/sincronizacion.feature`
+- **New steps**: todas las formas de paso son nuevas (no había Gherkin previo). Cada ítem lista las formas que aparecen por primera vez en esa feature, en orden de aparición; `<…>` son parámetros de `Examples` y los valores literales (`abc123`, `cid123`, `s3cr3t`, `1280`, `360`) son parte del texto del paso.
+  - `despliegue`: `la configuración de Astro`; `la opción <opcion> es <valor>`; `el sitio construido`; `toda URL interna de asset del HTML parte de la raíz`; `el workflow de despliegue`; `la clave <clave> del workflow es <valor>`; `la configuración de GitHub Pages del repositorio`; `el campo <campo> es <valor>`; `el repositorio con sus dependencias instaladas`; `se ejecuta npm run build`; `el comando termina con éxito`; `astro build termina antes de que check:build empiece`; `la salida coincide con <patron>`; `el <origen> referencia el asset <ruta> que no existe en dist`; `se ejecuta check:build`; `el comando falla`; `la salida nombra <ruta>`; `la colección encuentros <estado>`; `se construye el sitio`; `el build termina con éxito`; `la sección encuentros no tiene tarjetas de sede`; `Astro emite un aviso glob-loader por la carpeta inexistente`
+  - `documento`: `se abre la página principal`; `el documento declara <propiedad> igual a <valor>`
+  - `estructura`: `la página tiene un único h1`; `el texto del h1 es <linea1> y <linea2> separadas por un salto de línea`; `la imagen <ruta> tiene el texto alternativo <alt>`; `la sección número <posicion> tiene el id <id>, la etiqueta <etiqueta> y el h2 <h2>`; `el enlace número <posicion> del menú principal es <texto> hacia <destino>`; `el menú principal contiene exactamente cinco enlaces`
+  - `navegacion`: `se abre la página principal con un viewport de <ancho> px`; `se desplaza hasta que queda visible el <visible> % del hero original`; `el hero tiene la clase compacto`; `la barra fija en el borde superior muestra <elementos>`; `se abre la página principal con un viewport de 1280 px`; `el hero <efecto> la clase compacto`; `se vuelve al tope de la página`; `el hero no tiene la clase compacto`; `se muestra el hero completo`; `se abre la página principal con un viewport de 360 px`; `el visitante toca el botón Abrir menú de navegación`; `se abre un panel lateral con los cinco enlaces del menú`; `aparece un velo sobre la página`; `el visitante <gesto>`; `el panel lateral se cierra`; `el velo desaparece`; `el botón Abrir menú de navegación no se muestra`; `se desplaza hasta que la sección <id> cruza la franja central del viewport`; `el hash de la URL es #<id>`; `solo el enlace <enlace> del menú tiene la clase active`; `el historial del navegador no gana entradas`
+  - `coordinacion`: `la introducción de la sección coordinacion es <texto>`; `el párrafo <posicion> de la biografía es <texto>`; `el texto <texto> de la biografía está en negrita`; `la sección coordinacion termina con la cita <texto>`
+  - `galeria`: `el directorio de fotos contiene <archivos>`; `la galería lista exactamente <resultado> en ese orden`; `el directorio de fotos contiene <archivo>`; `la foto <archivo> tiene carga diferida y el texto alternativo Registro fotográfico - <archivo>`; `el directorio de fotos sin imágenes`; `la galería muestra cuatro imágenes de respaldo de Unsplash`; `la imagen de respaldo número <posicion> tiene el texto alternativo <alt>`; `el visitante toca la foto <archivo>`; `se abre un visor modal con role dialog, aria-modal true y etiqueta Visualizador de imagen`; `el visor muestra la imagen ampliada de <archivo> con el texto alternativo Registro fotográfico - <archivo>`; `el desplazamiento de la página está bloqueado`; `el visitante toca una foto sin texto alternativo`; `el visor muestra el texto alternativo Momento de encuentro`; `el visitante toca la foto 2026-05-01-markers.jpeg`; `el visor se cierra`; `el desplazamiento de la página se restituye`; `el visitante toca la imagen ampliada`; `el visor sigue abierto`
+  - `dudas`: `la duda <pregunta_a> con orden <orden_a> y la duda <pregunta_b> con orden <orden_b>`; `la primera duda del sitio es <primera>`; `la duda <pregunta> con la respuesta Markdown <markdown>`; `la duda <pregunta> es un details cuyo summary es <pregunta>`; `su respuesta muestra <texto> en negrita`; `todas las dudas empiezan cerradas y comparten name faq`; `el visitante abre la duda <pregunta_a>`; `el visitante abre la duda <pregunta_b>`; `la duda <pregunta_a> queda cerrada`; `la duda <pregunta_b> queda abierta`
+  - `encuentros`: `el encuentro <nombre> con día <dia>, horario <horario>, dirección <direccion>, Instagram <usuario> en <url> y mapa <mapa>`; `la sección encuentros muestra una tarjeta con el h3 <nombre>`; `la tarjeta de <nombre> incluye un mapa embebido con src <mapa> y carga diferida`; `la lista Información de <nombre> contiene <dia>, <horario> y <direccion>`; `el enlace <usuario> apunta a <url> en pestaña nueva`; `el encuentro <nombre_a> con orden <orden_a> y el encuentro <nombre_b> con orden <orden_b>`; `la primera tarjeta de sede es <primera>`; `ninguna entrada de encuentros`; `no hay tarjetas de sede`; `la sección encuentros muestra la etiqueta 04 · Encuentros, el h2 Dónde nos juntamos y la tarjeta de inscripción`
+  - `inscripcion`: `la tarjeta de inscripción muestra <elemento> <texto>`; `el enlace <texto> apunta a <destino> en pestaña nueva`
+  - `comunidad`: `las reseñas de <autores>`; `la pista muestra los autores <secuencia>`; `la reseña de <autor> con el texto <texto>`; `la reseña muestra <texto> y <autor>`; `la región de reseñas tiene aria-live polite`; `pasan <segundos> segundos`; `la pista se desplazó hacia la izquierda`; `el puntero está sobre la pista de reseñas`; `la pista no se mueve`; `<cantidad> reseñas de comunidad`; `se completa un ciclo de la animación de la pista`; `el avance del ciclo es el ancho de un juego completo de <cantidad> tarjetas con sus separaciones`; `al reiniciar el ciclo la pista queda en la misma posición visual sin salto`
+  - `pie`: `el pie de página muestra <texto>`; `el enlace <texto> tiene la etiqueta accesible <etiqueta>`
+  - `admin`: `se abre la página de administración`; `la configuración del CMS`; `el campo <campo> del CMS es <valor>`; `la colección <nombre> se llama <etiqueta>, se identifica por <identificador> y es de carpeta con extensión md, formato frontmatter y creación habilitada`; `la colección <nombre> tiene los campos <campos>`; `los campos de la colección <nombre> coinciden uno a uno con su esquema en src/content.config.ts`; `body no es un campo del frontmatter de la colección <nombre>`; `el código fuente del Worker`; `el campo <campo> del CMS es igual a la constante EXPECTED_SITE_ID del Worker`
+  - `oauth-auth`: `el Worker de OAuth atendido en https://mate-tinta-disparate-cms-auth.reimon87.workers.dev`; `el entorno del Worker define GITHUB_CLIENT_ID como cid123 y GITHUB_CLIENT_SECRET como s3cr3t`; `se pide <ruta>`; `responde <estado> en text/plain con el cuerpo <cuerpo>`; `la respuesta lleva Cache-Control no-store`; `el entorno del Worker no define GITHUB_CLIENT_ID`; `responde 302 hacia https://github.com/login/oauth/authorize con client_id cid123, redirect_uri https://mate-tinta-disparate-cms-auth.reimon87.workers.dev/callback y scope <scope>`; `se pide /auth?provider=github`; `el state tiene 48 caracteres hexadecimales`; `la cookie decap_oauth_state vale ese state con HttpOnly; Secure; SameSite=Lax; Path=/callback; Max-Age=600`; `se pide /auth?provider=github dos veces`; `los dos state son distintos`; `los archivos versionados del repositorio`; `ningún archivo asigna un valor a <variable>`
+  - `oauth-callback`: `el navegador envía la cookie decap_oauth_state con el valor abc123`; `responde 401 con una página que comunica <mensaje>`; `borra la cookie decap_oauth_state con Max-Age=0`; `responde 400 con una página que comunica authorization:github:error:{"message":"Invalid OAuth state or missing code"}`; `el navegador no envía la cookie decap_oauth_state`; `se pide /callback?code=c1&state=abc123`; `el entorno del Worker no define <variable>`; `responde 500 con una página que comunica authorization:github:error:{"message":"OAuth credentials are not configured"}`; `GitHub responde al intercambio {"access_token":"tok123"}`; `el Worker envía un POST JSON a https://github.com/login/oauth/access_token con client_id cid123, client_secret s3cr3t, code c1, redirect_uri https://mate-tinta-disparate-cms-auth.reimon87.workers.dev/callback y user-agent mate-tinta-disparate-cms-auth`; `GitHub responde al intercambio <respuesta>`; `responde <estado> con una página que comunica <mensaje>`; `se abre la página de resultado de /callback?code=c1&state=abc123 con un opener`; `la página envía authorizing:github al opener`; `el opener envía un mensaje desde el origen <origen>`; `la página responde authorization:github:success:{"token":"tok123","provider":"github"} al origen <origen>`; `la página muestra Volvé a la pestaña del administrador.`; `una ventana distinta del opener envía un mensaje`; `la página no responde`; `el cuerpo contiene <esperado> y no contiene <prohibido>`; `ni el cuerpo ni los encabezados de la respuesta contienen s3cr3t`
+  - `diseno`: `se lee el CSS del sitio`; `la paleta declara <nombre> como <hex>`; `cada color del CSS es uno de los seis de la paleta, una variante con transparencia de ellos o negro con transparencia en sombras y velos`; `los seis colores se declaran una sola vez como variables en :root`; `no hay literales hexadecimales fuera de :root`; `<elemento> usa <propiedad> <color>`; `todo texto de tamaño <tamano> tiene un contraste de al menos <minimo>:1 con su fondo`; `la etiqueta de sección de la sección <id> usa un color de la paleta con un contraste de al menos 4.5:1 con su fondo`; `la tipografía usa como máximo tres familias`; `el texto corrido y las respuestas miden 16 px o más`; `ningún texto visible mide menos de 12 px`; `los tamaños de h1, h2, h3 y cuerpo son estrictamente decrecientes en ese orden`; `todo margin, padding y gap del CSS sale de una variable de la escala de espaciado, de cero o de auto`; `las cinco secciones tienen el mismo espaciado vertical`; `la página no tiene desplazamiento horizontal`; `el párrafo largo de <texto> tiene un max-width de 75ch o menos`
+  - `sincronizacion`: `el administrador <accion> la entrada <slug> de la colección <coleccion>`; `el commit en main tiene el mensaje <mensaje>`; `el administrador <accion> la imagen <ruta>`; `un commit nuevo en main`; `el push dispara el workflow Deploy to GitHub Pages`; `al terminar el job deploy el sitio publicado refleja el cambio`; `una entrada <cambio> en <coleccion> con el título <titulo>`; `la sección <id> del sitio muestra <titulo>`; `la sección <id> del sitio no muestra <titulo>`; `una entrada de <coleccion> con el título <anterior> editada a <titulo>`; `la sección <id> del sitio no muestra <anterior>`; `el origen del campo <campo> es <origen>`; `la respuesta no incluye encabezados CORS`; `los tres componentes entregados por el refactor`; `el componente <componente> responde en <ruta> con <respuesta>`
+- **Notes**:
+  - El paso `npm test` del gate de acceptance y `npx vitest run --project acceptance` no existen todavía: acceptance agrega el proyecto `acceptance` a `vitest.config.ts` y el script `test` a `package.json`.
+  - Los escenarios sobre el HTML (`Documento`, `Estructura`, `Coordinación`, `Inscripción`, `Pie`, `Galería 1 a 3`, `Dudas 1 a 3`, `Encuentros`, `Despliegue 2/5/6/7/8`, `Sincronización 4 a 6`) se evalúan contra `dist/` construido a partir de contenido de prueba; los de comportamiento en pantalla (`Navegación`, `Galería 4 a 7`, `Dudas 4`, `Comunidad 3 a 6`, `Diseño 4 a 10`) necesitan un navegador con layout real (viewport, IntersectionObserver, estilos calculados, reloj simulado).
+  - Los escenarios del Worker (`OAuth auth`, `OAuth callback`, `Sincronización 8`) llaman a `fetch` de `oauth-worker/src/index.js` con un `env` y un `fetch` global simulados; la ventana `opener` de `OAuth callback 7 y 8` es una simulación.
+  - `Despliegue 4` (estado de GitHub Pages) y `Sincronización 3` (push, workflow y publicación) describen estado de GitHub: su verificación real es `qa/refactor-completo.md` (QA-14) y se complementa con `docs/github-pages.md` y `.github/workflows/deploy.yml`.
+  - Los `Examples` de `Galería`, `Dudas`, `Encuentros`, `Comunidad`, `Sincronización 4 a 6` y `Despliegue 7/8` son datos de prueba, no el contenido real de `src/content` ni de `public/photos`.
 
 ## ui
-Allowed edits:
+
+- **Allowed edits**: `src/styles/global.css`, `src/pages/index.astro`, `src/layouts/Layout.astro`, `src/components/`
+- **Notes**: rediseño permitido por D5 con la paleta de R-VIS-01 como restricción dura (S35 a S42). No cambian los textos, los `id` ni el orden de las secciones, los enlaces del menú ni el comportamiento de R-PUB-05 a R-PUB-14 (los escenarios de `navegacion`, `galeria`, `dudas`, `encuentros`, `comunidad` y los de contenido siguen en verde). `src/pages/index.astro` y `src/layouts/Layout.astro` los comparte con core: ui toca marcado, tipografías cargadas y estilos; core, datos, lógica y `<script>`. Pasos QA que ve el usuario: `qa/refactor-completo.md`.
