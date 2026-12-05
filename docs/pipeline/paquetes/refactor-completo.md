@@ -6,9 +6,9 @@ Refactor completo del sitio usando el pipeline BDD, con el sitio ya publicado en
 
 ## Decisions
 
-D1 (2026-12-05, analyst): El refactor preserva el despliegue y la identidad externa: GitHub Pages, dominio `disparate.com.ar` con HTTPS, admin Decap CMS y su proxy OAuth en `oauth-worker/`. Porqué: son el estado actual declarado en el pedido; un refactor no altera la superficie externa y cambiarla sería un cambio de producto, no un refactor.
+D1 (2026-12-05, analyst): El refactor preserva el despliegue y la identidad externa — GitHub Pages, dominio `disparate.com.ar` con HTTPS, admin Decap CMS y su proxy OAuth en `oauth-worker/` — y el comportamiento funcional observable de esos componentes (D3). La presentación visual NO queda congelada: puede rediseñarse según D5, con la paleta actual como restricción dura. Porqué: son el estado actual declarado en el pedido; cambiar el despliegue, el dominio o la existencia y función del admin y del OAuth sería un cambio de producto, mientras que D5 autoriza explícitamente el cambio visual.
 
-D2 (2026-12-05, analyst): El sitio público Astro queda siempre dentro del alcance. Porqué: «el sitio» del pedido refiere al sitio público; excluirlo dejaría el refactor sin objeto. La inclusión del admin y del worker queda pendiente de decisión del usuario (ver `tmp/reporte-analyst.txt`).
+D2 (2026-12-05, analyst): Alcance total del refactor: sitio público Astro, admin Decap CMS y proxy OAuth (`oauth-worker/`), según D4. El sitio público queda siempre incluido porque «el sitio» del pedido refiere a él; la inclusión del admin y del worker ya fue resuelta por el usuario en D4, por lo que no queda decisión pendiente. Porqué: D4 fija la superficie máxima y D3 exige capturar como baseline el comportamiento observable de los tres componentes.
 
 D3 (2026-12-05, usuario): Opción A — capturar el comportamiento actual observable del sitio como spec; el refactor preserva lo que hoy hace. Consecuencia aceptada: las reglas salen de la realidad actual y requieren un relevamiento previo.
 
