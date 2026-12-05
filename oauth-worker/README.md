@@ -22,7 +22,7 @@ Anotá la URL que imprime `wrangler` (por ejemplo
 En https://github.com/settings/developers → **New OAuth App**:
 
 - **Application name:** `Mate Tinta Disparate CMS`
-- **Homepage URL:** `https://reimonlp.github.io/mate-tinta-disparate/`
+- **Homepage URL:** `https://disparate.com.ar/`
 - **Authorization callback URL:** `https://<URL-DEL-WORKER>/callback`
 
 GitHub devuelve un *Client ID* y un *Client secret*. Solo el usuario con
@@ -41,4 +41,4 @@ npx wrangler secret put GITHUB_CLIENT_SECRET
 Reemplazá `base_url` en `public/admin/config.yml` por la URL del Worker y
 hacé push a `main`. El CMS queda en:
 
-https://reimonlp.github.io/mate-tinta-disparate/admin/
+https://disparate.com.ar/admin/

@@ -1,7 +1,7 @@
 # Mate, Tinta y Disparate
 
 Sitio estático construido con Astro y publicado con GitHub Pages en
-https://reimonlp.github.io/mate-tinta-disparate/.
+https://disparate.com.ar/.
 
 ## Desarrollo
 

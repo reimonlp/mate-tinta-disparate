@@ -1,5 +1,5 @@
-site_url: https://reimonlp.github.io/mate-tinta-disparate/
-display_url: https://reimonlp.github.io/mate-tinta-disparate/
+site_url: https://disparate.com.ar/
+display_url: https://disparate.com.ar/
 locale: es
 
 backend:
@@ -16,7 +16,7 @@ backend:
     deleteMedia: 'CMS: eliminar imagen "{{path}}"'
 
 media_folder: public/photos
-public_folder: /mate-tinta-disparate/photos
+public_folder: /photos
 
 collections:
   - name: dudas
