@@ -8,21 +8,27 @@ import { duplicarParaBucle } from '../core/resenas';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Colecciones dinámicas
-const dudasEntries = await getCollection('dudas');
-const dudas = dudasEntries.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
-const dudasRendered = await Promise.all(dudas.map(async (d) => {
-  const { Content } = await render(d);
-  return { ...d, Content };
-}));
+const porOrden = <T extends { data: { orden?: number } }>(a: T, b: T) =>
+  (a.data.orden || 0) - (b.data.orden || 0);
 
-const encuentrosEntries = await getCollection('encuentros');
-const encuentros = encuentrosEntries.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
+async function conContenido<T extends Parameters<typeof render>[0]>(entradas: T[]) {
+  return Promise.all(entradas.map(async (entrada) => {
+    const { Content } = await render(entrada);
+    return { ...entrada, Content };
+  }));
+}
 
-const comunidadEntries = await getCollection('comunidad');
-const comunidadRendered = await Promise.all(comunidadEntries.map(async (c) => {
-  const { Content } = await render(c);
-  return { ...c, Content };
-}));
+const dudasRendered = await conContenido((await getCollection('dudas')).sort(porOrden));
+const encuentros = (await getCollection('encuentros')).sort(porOrden);
+const comunidadRendered = await conContenido(await getCollection('comunidad'));
+
+// Fotos de respaldo cuando public/photos no tiene imágenes.
+const fotosDeRespaldo = [
+  { src: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80', alt: 'Alguien escribiendo a pluma sobre papel artesanal' },
+  { src: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80', alt: 'Libros antiguos abiertos sobre una mesa de madera' },
+  { src: 'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=800&q=80', alt: 'Persona leyendo un libro en un ambiente cálido' },
+  { src: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=80', alt: 'Mesa de taller con libros y mate' },
+];
 
 // Lectura dinámica de fotos
 const photosDir = path.join(process.cwd(), 'public/photos');
@@ -101,12 +107,9 @@ if (fs.existsSync(photosDir)) {
           </div>
         ))
       ) : (
-        <>
-          <div class="foto-item"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="Alguien escribiendo a pluma sobre papel artesanal" loading="lazy"></div>
-          <div class="foto-item"><img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80" alt="Libros antiguos abiertos sobre una mesa de madera" loading="lazy"></div>
-          <div class="foto-item"><img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=800&q=80" alt="Persona leyendo un libro en un ambiente cálido" loading="lazy"></div>
-          <div class="foto-item"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=80" alt="Mesa de taller con libros y mate" loading="lazy"></div>
-        </>
+        fotosDeRespaldo.map(({ src, alt }) => (
+          <div class="foto-item"><img src={src} alt={alt} loading="lazy"></div>
+        ))
       )}
     </div>
   </section>
