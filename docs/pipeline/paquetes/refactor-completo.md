@@ -2,6 +2,11 @@
 
 Refactor completo del sitio usando el pipeline BDD, con el sitio ya publicado en GitHub Pages bajo disparate.com.ar y el admin migrado a Decap CMS con OAuth propio.
 
+## Log
+
+- L1 (2026-12-05): «usando mi bdd-pipeline quiero q hagamos un refactory completo del sitio, pero primero comiteemos todo y hagamos push y deploy»
+- L2 (2026-12-05): «te aclaro q me gusta mucho la paleta de colores actual y el sitio en general, espero q puedas sorprenderme con algo mejor»
+
 ## Specs
 
 ## Decisions
