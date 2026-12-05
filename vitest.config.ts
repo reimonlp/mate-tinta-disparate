@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
-// Dos proyectos: `unit` (lógica del core, bajo jsdom) y `acceptance` (los .feature
+// Tres proyectos: `unit` (lógica del core, bajo jsdom), `props` (property tests con
+// fast-check sobre las reglas del core) y `acceptance` (los .feature
 // generados en acceptance/generated, que construyen el sitio, lo abren en un
 // navegador real y llaman al Worker). Los entrypoints generados no se versionan:
 // `npm test` los regenera con `bdd-pipeline generate`.
@@ -12,6 +13,13 @@ export default defineConfig({
           name: 'unit',
           environment: 'jsdom',
           include: ['src/**/*.test.ts'],
+        },
+      },
+      {
+        test: {
+          name: 'props',
+          environment: 'node',
+          include: ['src/**/*.props.ts'],
         },
       },
       {

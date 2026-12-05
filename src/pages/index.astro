@@ -1,16 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
-import fs from 'node:fs';
-import path from 'node:path';
+import { listarFotos } from '../adapters/fotos';
+import { altDeFoto } from '../core/galeria';
+import { ordenarPorOrden } from '../core/orden';
 import { duplicarParaBucle } from '../core/resenas';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Colecciones dinámicas
-const porOrden = <T extends { data: { orden?: number } }>(a: T, b: T) =>
-  (a.data.orden || 0) - (b.data.orden || 0);
-
 async function conContenido<T extends Parameters<typeof render>[0]>(entradas: T[]) {
   return Promise.all(entradas.map(async (entrada) => {
     const { Content } = await render(entrada);
@@ -18,8 +16,8 @@ async function conContenido<T extends Parameters<typeof render>[0]>(entradas: T[
   }));
 }
 
-const dudasRendered = await conContenido((await getCollection('dudas')).sort(porOrden));
-const encuentros = (await getCollection('encuentros')).sort(porOrden);
+const dudasRendered = await conContenido(ordenarPorOrden(await getCollection('dudas')));
+const encuentros = ordenarPorOrden(await getCollection('encuentros'));
 const comunidadRendered = await conContenido(await getCollection('comunidad'));
 
 // Fotos de respaldo cuando public/photos no tiene imágenes.
@@ -30,15 +28,7 @@ const fotosDeRespaldo = [
   { src: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=80', alt: 'Mesa de taller con libros y mate' },
 ];
 
-// Lectura dinámica de fotos
-const photosDir = path.join(process.cwd(), 'public/photos');
-let photos = [];
-if (fs.existsSync(photosDir)) {
-  const files = fs.readdirSync(photosDir);
-  photos = files
-    .filter(file => /\.(jpg|jpeg|png|webp|gif)$/i.test(file))
-    .sort((a, b) => b.localeCompare(a));
-}
+const photos = listarFotos();
 ---
 
 <Layout title="Mate, Tinta y Disparate — Encuentros de Lectura y Escritura">
@@ -103,7 +93,7 @@ if (fs.existsSync(photosDir)) {
       {photos.length > 0 ? (
         photos.map(photo => (
           <div class="foto-item">
-            <img src={`${base}/photos/${photo}`} alt={`Registro fotográfico - ${photo}`} loading="lazy" />
+            <img src={`${base}/photos/${photo}`} alt={altDeFoto(photo)} loading="lazy" />
           </div>
         ))
       ) : (
@@ -180,7 +170,7 @@ if (fs.existsSync(photosDir)) {
   <div id="visualizador" class="visualizador" role="dialog" aria-modal="true" aria-label="Visualizador de imagen"><span class="cerrar" title="Cerrar">&times;</span><img id="img-full" src="" alt="Imagen ampliada"></div>
 
   <script>
-    import { avanceDeCiclo } from '../core/resenas';
+    import { avanceDeCiclo, cantidadDeResenas } from '../core/resenas';
 
     // --- LÓGICA DE NAVEGACIÓN (IntersectionObserver) ---
     const hero = document.getElementById('main-hero');
@@ -261,7 +251,7 @@ if (fs.existsSync(photosDir)) {
     const pista = document.querySelector<HTMLElement>('.resenas-track');
     if (pista) {
       const tarjetas = pista.querySelectorAll<HTMLElement>('.resena-card');
-      const cantidad = tarjetas.length / 2;
+      const cantidad = cantidadDeResenas(tarjetas.length);
       const actualizarAvance = () => {
         if (cantidad === 0) return;
         const ancho = tarjetas[0].getBoundingClientRect().width;

@@ -9,3 +9,8 @@ export function duplicarParaBucle<T>(resenas: readonly T[]): T[] {
 export function avanceDeCiclo(cantidad: number, anchoTarjeta: number, separacion: number): number {
   return cantidad * (anchoTarjeta + separacion);
 }
+
+/** R-VIS-08: inversa de `duplicarParaBucle`; cuántas reseñas distintas hay en una pista duplicada. */
+export function cantidadDeResenas(tarjetasEnPista: number): number {
+  return tarjetasEnPista / 2;
+}

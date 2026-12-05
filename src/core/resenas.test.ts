@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { avanceDeCiclo, duplicarParaBucle } from './resenas';
+import { avanceDeCiclo, cantidadDeResenas, duplicarParaBucle } from './resenas';
 
 describe('duplicarParaBucle (R-VIS-08)', () => {
   it('repite el juego completo una vez, en el mismo orden', () => {
@@ -33,5 +33,12 @@ describe('avanceDeCiclo (R-VIS-08)', () => {
 
   it('es cero sin reseñas', () => {
     expect(avanceDeCiclo(0, 350, 32)).toBe(0);
+  });
+});
+
+describe('cantidadDeResenas (R-VIS-08)', () => {
+  it('es la mitad de las tarjetas de una pista duplicada', () => {
+    expect(cantidadDeResenas(duplicarParaBucle(['a', 'b', 'c']).length)).toBe(3);
+    expect(cantidadDeResenas(0)).toBe(0);
   });
 });

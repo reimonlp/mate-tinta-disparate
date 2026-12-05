@@ -11,10 +11,12 @@
     "check:build": "node scripts/check-build.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "npm run acceptance:generate && vitest run --project unit --project acceptance",
+    "test": "npm run check:arch && npm run acceptance:generate && vitest run --project unit --project props --project acceptance",
     "acceptance:generate": "bdd-pipeline generate",
     "acceptance": "npm run acceptance:generate && vitest run --project acceptance",
-    "test:unit": "vitest run --project unit"
+    "test:unit": "vitest run --project unit",
+    "test:props": "vitest run --project props",
+    "check:arch": "node scripts/check-arch.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
@@ -27,6 +29,7 @@
     "@types/jsdom": "^30.0.0",
     "@types/node": "^25.8.0",
     "css-tree": "^3.2.1",
+    "fast-check": "^4.11.0",
     "jsdom": "^31.0.1",
     "playwright": "1.64.1",
     "vitest": "^5.1.2",
