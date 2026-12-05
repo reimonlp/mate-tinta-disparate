@@ -1,10 +1,8 @@
 import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
 
-// https://astro.build/config
+// GitHub Pages solo sirve archivos estáticos: no hay adapter Node.
 export default defineConfig({
-  output: 'server',
-  adapter: node({
-    mode: 'standalone'
-  })
+  site: 'https://reimonlp.github.io',
+  base: '/mate-tinta-disparate',
+  output: 'static',
 });

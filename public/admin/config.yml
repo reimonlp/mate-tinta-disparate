@@ -1,0 +1,64 @@
+site_url: https://reimonlp.github.io/mate-tinta-disparate/
+display_url: https://reimonlp.github.io/mate-tinta-disparate/
+locale: es
+
+backend:
+  name: github
+  repo: reimonlp/mate-tinta-disparate
+  branch: main
+  commit_messages:
+    create: 'CMS: crear {{collection}} "{{slug}}"'
+    update: 'CMS: editar {{collection}} "{{slug}}"'
+    delete: 'CMS: eliminar {{collection}} "{{slug}}"'
+    uploadMedia: 'CMS: subir imagen "{{path}}"'
+    deleteMedia: 'CMS: eliminar imagen "{{path}}"'
+
+media_folder: public/photos
+public_folder: /mate-tinta-disparate/photos
+
+collections:
+  - name: dudas
+    label: Dudas frecuentes
+    label_singular: Duda
+    identifier_field: pregunta
+    folder: src/content/dudas
+    extension: md
+    format: frontmatter
+    create: true
+    summary: '{{pregunta}}'
+    fields:
+      - { label: Pregunta, name: pregunta, widget: string }
+      - { label: Orden, name: orden, widget: number, value_type: int, default: 0 }
+      - { label: Respuesta, name: body, widget: markdown }
+
+  - name: encuentros
+    label: Sedes y encuentros
+    label_singular: Encuentro
+    identifier_field: nombre
+    folder: src/content/encuentros
+    extension: md
+    format: frontmatter
+    create: true
+    summary: '{{nombre}}'
+    fields:
+      - { label: Nombre, name: nombre, widget: string }
+      - { label: Día, name: dia, widget: string }
+      - { label: Horario, name: horario, widget: string }
+      - { label: Dirección, name: direccion, widget: string }
+      - { label: Usuario de Instagram, name: instagram_user, widget: string }
+      - { label: URL de Instagram, name: instagram_url, widget: string }
+      - { label: URL del mapa embebido, name: map_iframe, widget: string }
+      - { label: Orden, name: orden, widget: number, value_type: int, default: 0 }
+
+  - name: comunidad
+    label: Comunidad
+    label_singular: Reseña
+    identifier_field: autor
+    folder: src/content/comunidad
+    extension: md
+    format: frontmatter
+    create: true
+    summary: '{{autor}}'
+    fields:
+      - { label: Autor, name: autor, widget: string }
+      - { label: Reseña, name: body, widget: markdown }

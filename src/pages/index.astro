@@ -4,6 +4,8 @@ import { getCollection, render } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 // Colecciones dinámicas
 const dudasEntries = await getCollection('dudas');
 const dudas = dudasEntries.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
@@ -38,7 +40,7 @@ if (fs.existsSync(photosDir)) {
     <header id="main-hero" class="hero">
       <div class="hero-branding">
         <div class="logo-container">
-          <img src="/logo.jpeg" alt="Logo circular de Mate, Tinta y Disparate">
+          <img src={`${base}/logo.jpeg`} alt="Logo circular de Mate, Tinta y Disparate">
         </div>
         <div class="hero-title">
           <h1 class="display-font">Mate, Tinta<br><em>y Disparate</em></h1>
@@ -58,7 +60,7 @@ if (fs.existsSync(photosDir)) {
           <li><a href="#preguntas">Dudas</a></li>
           <li><a href="#encuentros">Encuentros</a></li>
           <li><a href="#comunidad">Comunidad</a></li>
-          <li><a href="/cloud" target="_blank">Cloud</a></li>
+          <li><a href={`${base}/cloud`} target="_blank">Cloud</a></li>
         </ul>
       </nav>
     </header>
@@ -94,7 +96,7 @@ if (fs.existsSync(photosDir)) {
       {photos.length > 0 ? (
         photos.map(photo => (
           <div class="foto-item">
-            <img src={`/photos/${photo}`} alt={`Registro fotográfico - ${photo}`} loading="lazy" />
+            <img src={`${base}/photos/${photo}`} alt={`Registro fotográfico - ${photo}`} loading="lazy" />
           </div>
         ))
       ) : (
