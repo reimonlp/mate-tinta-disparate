@@ -37,6 +37,9 @@ if (fs.existsSync(photosDir)) {
 
 <Layout title="Mate, Tinta y Disparate — Encuentros de Lectura y Escritura">
 
+  <input type="checkbox" id="menu-cb" class="menu-cb" aria-label="Alternar el panel de navegación">
+  <label for="menu-cb" class="menu-overlay" aria-hidden="true"></label>
+
   <div class="hero-placeholder">
     <header id="main-hero" class="hero">
       <div class="hero-branding">
@@ -47,9 +50,7 @@ if (fs.existsSync(photosDir)) {
           <h1 class="display-font">Mate, Tinta<br><em>y Disparate</em></h1>
         </div>
       </div>
-      
-      <input type="checkbox" id="menu-cb" class="menu-cb">
-      <label for="menu-cb" class="menu-overlay" aria-hidden="true"></label>
+
       <label for="menu-cb" class="menu-toggle" aria-label="Abrir menú de navegación">
         <span></span><span></span><span></span>
       </label>
@@ -135,7 +136,7 @@ if (fs.existsSync(photosDir)) {
       {encuentros.map(enc => (
         <article class="card">
           <div class="map-container">
-            <iframe src={enc.data.map_iframe} width="100%" height="250" style="border:0; border-radius: 4px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src={enc.data.map_iframe} width="100%" height="250" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
           <h3>{enc.data.nombre}</h3>
           <ul class="card-data" aria-label={`Información de ${enc.data.nombre}`}>
@@ -158,7 +159,7 @@ if (fs.existsSync(photosDir)) {
     </article>
   </section>
 
-  <section id="comunidad" style="overflow-x: hidden;">
+  <section id="comunidad">
     <span class="section-label">05 · Comunidad</span>
     <h2>Lo que dicen</h2>
     <div class="resenas-container" aria-live="polite">
