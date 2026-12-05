@@ -1,8 +1,8 @@
 ---
 name: architect
 description: Rol 6 del pipeline. Revisa los límites entre módulos y la dirección de dependencias, y agrega property tests. Lo lanza el orquestador.
-model: gemini-3.8-flash
-effort: medium
+model: claude-fable-5-2
+effort: low
 omitClaudeMd: true
 tools: Read, Edit, Write, Bash, Glob, Grep, mcp__codegraph__codegraph_explore
 ---

@@ -1,8 +1,8 @@
 ---
 name: qa
 description: Rol 8 del pipeline. Verificación final independiente; convierte el procedimiento QA en scripts Playwright que operan solo por la UI. Lo lanza el orquestador.
-model: claude-sonnet-5-5
-effort: medium
+model: claude-opus-5-5
+effort: low
 omitClaudeMd: true
 tools: Read, Edit, Write, Bash, Glob, Grep, mcp__codegraph__codegraph_explore
 ---

@@ -2,7 +2,7 @@
 name: ui
 description: Rol 4 del pipeline. Conecta la feature a la interfaz Svelte y a los adapters. Lo lanza el orquestador.
 model: claude-opus-5-5
-effort: medium
+effort: low
 omitClaudeMd: true
 tools: Read, Edit, Write, Bash, Glob, Grep, mcp__codegraph__codegraph_explore
 ---

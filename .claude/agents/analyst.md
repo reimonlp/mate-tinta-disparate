@@ -2,7 +2,7 @@
 name: analyst
 description: Rol 1a del pipeline. Busca las ambigüedades de una feature pedida y prepara las preguntas para el usuario, antes de escribir el spec. Lo lanza el orquestador.
 model: claude-opus-5-5
-effort: medium
+effort: low
 omitClaudeMd: true
 tools: Read, Edit, Write, Bash, Glob, Grep, mcp__codegraph__codegraph_explore
 ---

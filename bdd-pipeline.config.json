@@ -161,6 +161,8 @@
 			"opus": "Opus 5.5",
 			"sonnet": "Sonnet 5.5",
 			"haiku": "Haiku 5.5",
+			"fable": "Fable 5.2",
+			"claude-fable-5-2": "Fable 5.2",
 			"opus-5-5": "Opus 5.5",
 			"sonnet-5-5": "Sonnet 5.5",
 			"haiku-5-5": "Haiku 5.5"
@@ -190,46 +192,47 @@
 	},
 	"agents": {
 		"overlayDir": "bdd-pipeline/agents",
+		"fastMode": true,
 		"roles": {
 			"analyst": {
 				"model": "claude-opus-5-5",
-				"effort": "medium"
+				"effort": "low"
 			},
 			"spec-writer": {
-				"model": "claude-sonnet-5-5",
-				"effort": "medium"
+				"model": "claude-opus-5-5",
+				"effort": "low"
 			},
 			"gherkin-writer": {
 				"model": "claude-opus-5-5",
-				"effort": "medium"
+				"effort": "low"
 			},
 			"core": {
 				"model": "claude-opus-5-5",
-				"effort": "medium"
+				"effort": "low"
 			},
 			"acceptance": {
-				"model": "gemini-3.8-flash",
-				"effort": "medium"
+				"model": "claude-fable-5-2",
+				"effort": "low"
 			},
 			"ui": {
 				"model": "claude-opus-5-5",
-				"effort": "medium"
+				"effort": "low"
 			},
 			"cleaner": {
-				"model": "gemini-3.8-flash",
+				"model": "claude-fable-5-2",
 				"effort": "low"
 			},
 			"architect": {
-				"model": "gemini-3.8-flash",
-				"effort": "medium"
+				"model": "claude-fable-5-2",
+				"effort": "low"
 			},
 			"hardener": {
-				"model": "gemini-3.8-flash",
+				"model": "claude-fable-5-2",
 				"effort": "low"
 			},
 			"qa": {
-				"model": "claude-sonnet-5-5",
-				"effort": "medium"
+				"model": "claude-opus-5-5",
+				"effort": "low"
 			}
 		},
 		"vars": {
