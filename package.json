@@ -10,7 +10,8 @@
     "build": "astro build && npm run check:build",
     "check:build": "node scripts/check-build.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
@@ -19,7 +20,9 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@types/node": "^25.8.0"
+    "@types/node": "^25.8.0",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "yaml": "^2.8.3"

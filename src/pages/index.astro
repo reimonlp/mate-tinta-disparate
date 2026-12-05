@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 import fs from 'node:fs';
 import path from 'node:path';
+import { duplicarParaBucle } from '../core/resenas';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -162,14 +163,7 @@ if (fs.existsSync(photosDir)) {
     <h2>Lo que dicen</h2>
     <div class="resenas-container" aria-live="polite">
       <div class="resenas-track">
-        {comunidadRendered.map(resena => (
-          <div class="resena-card">
-            <div class="resena-texto"><resena.Content /></div>
-            <span class="resena-autor">{resena.data.autor}</span>
-          </div>
-        ))}
-        <!-- Duplicados para scroll infinito -->
-        {comunidadRendered.map(resena => (
+        {duplicarParaBucle(comunidadRendered).map(resena => (
           <div class="resena-card">
             <div class="resena-texto"><resena.Content /></div>
             <span class="resena-autor">{resena.data.autor}</span>
@@ -182,6 +176,8 @@ if (fs.existsSync(photosDir)) {
   <div id="visualizador" class="visualizador" role="dialog" aria-modal="true" aria-label="Visualizador de imagen"><span class="cerrar" title="Cerrar">&times;</span><img id="img-full" src="" alt="Imagen ampliada"></div>
 
   <script>
+    import { avanceDeCiclo } from '../core/resenas';
+
     // --- LÓGICA DE NAVEGACIÓN (IntersectionObserver) ---
     const hero = document.getElementById('main-hero');
     const placeholder = document.querySelector('.hero-placeholder');
@@ -253,6 +249,23 @@ if (fs.existsSync(photosDir)) {
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') cerrarVisor();
       });
+    }
+
+    // --- BUCLE DE RESEÑAS (R-VIS-08) ---
+    // El CSS anima la pista hasta --resenas-avance: el ancho de un juego completo
+    // (la mitad de la pista, que muestra el juego duplicado), sea cual sea la cantidad.
+    const pista = document.querySelector<HTMLElement>('.resenas-track');
+    if (pista) {
+      const tarjetas = pista.querySelectorAll<HTMLElement>('.resena-card');
+      const cantidad = tarjetas.length / 2;
+      const actualizarAvance = () => {
+        if (cantidad === 0) return;
+        const ancho = tarjetas[0].getBoundingClientRect().width;
+        const separacion = parseFloat(getComputedStyle(pista).columnGap) || 0;
+        pista.style.setProperty('--resenas-avance', `${-avanceDeCiclo(cantidad, ancho, separacion)}px`);
+      };
+      actualizarAvance();
+      window.addEventListener('resize', actualizarAvance);
     }
 
     // --- MENÚ MÓVIL (Sincronización) ---
