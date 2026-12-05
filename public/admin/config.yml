@@ -7,7 +7,7 @@ backend:
   repo: reimonlp/mate-tinta-disparate
   branch: main
   base_url: https://mate-tinta-disparate-cms-auth.reimon87.workers.dev
-  site_id: mate-tinta-disparate
+  site_domain: mate-tinta-disparate
   commit_messages:
     create: 'CMS: crear {{collection}} "{{slug}}"'
     update: 'CMS: editar {{collection}} "{{slug}}"'
