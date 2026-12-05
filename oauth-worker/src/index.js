@@ -136,7 +136,12 @@ async function handleCallback(request, url, env) {
         'content-type': 'application/json',
         'user-agent': 'mate-tinta-disparate-cms-auth',
       },
-      body: JSON.stringify({ client_id: clientId, client_secret: clientSecret, code }),
+      body: JSON.stringify({
+        client_id: clientId,
+        client_secret: clientSecret,
+        code,
+        redirect_uri: `${url.origin}/callback`,
+      }),
     });
     const data = await response.json();
 
