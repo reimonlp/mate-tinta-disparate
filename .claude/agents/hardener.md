@@ -1,8 +1,8 @@
 ---
 name: hardener
 description: Rol 7 del pipeline. Endurece los tests con mutación del código y del Gherkin. Lo lanza el orquestador.
-model: claude-fable-5-2
-effort: low
+model: opencode/hy4-flash-free
+effort: high
 omitClaudeMd: true
 tools: Read, Edit, Write, Bash, Glob, Grep, mcp__codegraph__codegraph_explore
 ---

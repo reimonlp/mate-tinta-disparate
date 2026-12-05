@@ -1,8 +1,8 @@
 ---
 name: architect
 description: Rol 6 del pipeline. Revisa los límites entre módulos y la dirección de dependencias, y agrega property tests. Lo lanza el orquestador.
-model: claude-fable-5-2
-effort: low
+model: opencode/hy4-flash-free
+effort: high
 omitClaudeMd: true
 tools: Read, Edit, Write, Bash, Glob, Grep, mcp__codegraph__codegraph_explore
 ---

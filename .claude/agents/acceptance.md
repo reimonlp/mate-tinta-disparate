@@ -1,8 +1,8 @@
 ---
 name: acceptance
 description: Rol 3 del pipeline. Escribe los step handlers y el oráculo de la feature, y deja la aceptación en verde. Lo lanza el orquestador.
-model: claude-fable-5-2
-effort: low
+model: opencode/hy4-flash-free
+effort: high
 omitClaudeMd: true
 tools: Read, Edit, Write, Bash, Glob, Grep, mcp__codegraph__codegraph_explore
 ---

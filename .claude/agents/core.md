@@ -1,8 +1,8 @@
 ---
 name: core
 description: Rol 2 del pipeline. Implementa las reglas de la feature en src/core/ con TDD. Lo lanza el orquestador.
-model: claude-opus-5-5
-effort: low
+model: opencode/hy4-flash-free
+effort: high
 omitClaudeMd: true
 tools: Read, Edit, Write, Bash, Glob, Grep, mcp__codegraph__codegraph_explore
 ---
