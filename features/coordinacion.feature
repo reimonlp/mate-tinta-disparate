@@ -1,3 +1,8 @@
+# mutation-stamp: sha256=5ce808eeab60948353e85bd38225724e67aad943e882509f51148a80dbe6c1e9
+# acceptance-mutation-manifest-begin
+# {"version":1,"tested_at":"2026-12-05T23:45:01.012312066Z","feature_name":"Coordinación","feature_path":"features/coordinacion.feature","background_hash":"7397edeab0d4b1ac9bb49c989f233c8e7d329d7a00b6d9484690575a45f81ef6","implementation_hash":"sha256:a28c9ceb20e5c923ba04571d3c1da80e21e9c378ac557327bb28294b4f99fe3b","scenarios":[{"index":0,"name":"Coordinación 1","scenario_hash":"a340ec36d38a4488e4c78f4a95637e42fd10b07b260bc98f806bea4adaabd0eb","mutation_count":1,"result":{"Total":1,"Killed":1,"Survived":0,"Errors":0},"tested_at":"2026-12-05T23:45:01.012312066Z"},{"index":1,"name":"Coordinación 2","scenario_hash":"65f0047ab3c379afcadc6d6a65160c24ded78cc334817f1677ae5ac443167744","mutation_count":10,"result":{"Total":10,"Killed":10,"Survived":0,"Errors":0},"tested_at":"2026-12-05T23:45:01.012312066Z"},{"index":2,"name":"Coordinación 3","scenario_hash":"f1f9da812b6e6347e1657153e773dba186afe41dbb0b8799501c55984c9b2cd7","mutation_count":1,"result":{"Total":1,"Killed":1,"Survived":0,"Errors":0},"tested_at":"2026-12-05T23:45:01.012312066Z"},{"index":3,"name":"Coordinación 4","scenario_hash":"ef4f57bff5b6da28c5b8b4698a85ffa83c5d7231640887cd2acd45774d35aa70","mutation_count":1,"result":{"Total":1,"Killed":1,"Survived":0,"Errors":0},"tested_at":"2026-12-05T23:45:01.012312066Z"}]}
+# acceptance-mutation-manifest-end
+
 Feature: Coordinación
   La sección de coordinación conserva palabra por palabra la presentación
   de la coordinadora.

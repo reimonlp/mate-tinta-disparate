@@ -1,3 +1,7 @@
+# acceptance-mutation-manifest-begin
+# {"version":1,"tested_at":"2026-12-06T00:16:00.034052832Z","feature_name":"Encuentros","feature_path":"features/encuentros.feature","background_hash":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","implementation_hash":"sha256:a8a5e0775dd41ef818f04dea709b5035f9c8f0907fd1f0fd6534935ba9082ec8","scenarios":[]}
+# acceptance-mutation-manifest-end
+
 Feature: Encuentros
   Cada sede se muestra como una tarjeta con mapa y datos de contacto; la
   tarjeta de inscripción acompaña siempre.
