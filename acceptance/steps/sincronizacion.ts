@@ -44,7 +44,10 @@ export const sincronizacionSteps: StepDefinition[] = [
     igual(buscar(w.config, 'backend.branch'), 'main', 'Rama del backend del CMS');
     const clave = PLANTILLA_DE_ENTRADA[accion];
     exigir(clave, `Acción del administrador desconocida: ${accion}`);
-    w.commit = plantilla(w, clave).replace('{{collection}}', coleccion).replace('{{slug}}', slug);
+    const collections = (w.config as { collections?: { name: string; label_singular?: string; label?: string }[] })?.collections;
+    const item = collections?.find((c) => c.name === coleccion);
+    const etiqueta = item?.label_singular ?? item?.label ?? coleccion;
+    w.commit = plantilla(w, clave).replace('{{collection}}', etiqueta).replace('{{slug}}', slug);
   }),
   paso(new RegExp(`^el administrador ${PH} la imagen ${PH}$`), (w, accion, ruta) => {
     igual(buscar(w.config, 'backend.branch'), 'main', 'Rama del backend del CMS');
