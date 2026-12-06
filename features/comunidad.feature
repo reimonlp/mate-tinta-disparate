@@ -1,3 +1,7 @@
+# acceptance-mutation-manifest-begin
+# {"version":1,"tested_at":"2026-12-05T23:44:35.906808769Z","feature_name":"Comunidad","feature_path":"features/comunidad.feature","background_hash":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","implementation_hash":"sha256:c408c66f67d439362d78bb2248707481d2a4394511b13c4c130d504f32d2bc5c","scenarios":[{"index":0,"name":"Comunidad 1","scenario_hash":"ec927c27a4b659c633e20fc3ccb881939c88631b52528a6f3ab6a50285deae14","mutation_count":2,"result":{"Total":2,"Killed":2,"Survived":0,"Errors":0},"tested_at":"2026-12-05T23:44:35.906808769Z"}]}
+# acceptance-mutation-manifest-end
+
 Feature: Comunidad
   Las reseñas de la comunidad corren en una pista horizontal sin fin.
 

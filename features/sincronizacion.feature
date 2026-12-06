@@ -11,9 +11,9 @@ Feature: Sincronización
 
     Examples:
       | accion   | slug        | coleccion  | mensaje                                  |
-      | crea     | duda-nueva  | dudas      | CMS: crear dudas "duda-nueva"             |
-      | edita    | sede-central | encuentros | CMS: editar encuentros "sede-central"    |
-      | elimina  | javier      | comunidad  | CMS: eliminar comunidad "javier"          |
+      | crea     | duda-nueva  | dudas      | CMS: crear Duda "duda-nueva"              |
+      | edita    | sede-central | encuentros | CMS: editar Encuentro "sede-central"     |
+      | elimina  | javier      | comunidad  | CMS: eliminar Reseña "javier"            |
 
   # Sincronización 2
   Scenario Outline: Sincronización 2

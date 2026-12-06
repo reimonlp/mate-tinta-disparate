@@ -114,8 +114,8 @@ Viewports de referencia: 360, 768, 1024, 1280 y 1440 px de ancho.
 ## QA-14. Del administrador al sitio publicado [Sincronización 1 a 7, Despliegue 3 y 4]
 
 1. En el administrador, crear una duda nueva (orden 7), guardar y publicar.
-2. Esperado: en GitHub aparece en `main` un commit con el mensaje `CMS: crear dudas "<identificador>"` y se dispara el workflow `Deploy to GitHub Pages`.
+2. Esperado: en GitHub aparece en `main` un commit con el mensaje `CMS: crear Duda "<identificador>"` y se dispara el workflow `Deploy to GitHub Pages`.
 3. Al terminar el job `deploy`, recargar `https://disparate.com.ar/`: la sección `03 · Dudas` muestra la duda nueva al final.
-4. Editar la duda (commit `CMS: editar dudas "…"`) y eliminarla (commit `CMS: eliminar dudas "…"`): tras cada despliegue, el sitio muestra el cambio.
+4. Editar la duda (commit `CMS: editar Duda "…"`) y eliminarla (commit `CMS: eliminar Duda "…"`): tras cada despliegue, el sitio muestra el cambio.
 5. Subir una foto (commit `CMS: subir imagen "…"`): tras el despliegue, aparece en la galería según el orden por nombre de archivo. Eliminarla (commit `CMS: eliminar imagen "…"`): desaparece.
 6. El sitio carga por HTTPS en `https://disparate.com.ar/` sin advertencias del navegador, y `http://disparate.com.ar/` redirige a HTTPS.

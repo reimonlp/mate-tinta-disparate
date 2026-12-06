@@ -133,6 +133,55 @@ D6 (2026-12-05, usuario): Alinear el Gherkin y la aceptación con el mensaje rea
 
 ### Traceability (@s ↔ test)
 
+- S1: `acceptance/generated/despliegue.acceptance.test.ts` (configuración de Astro y URLs internas)
+- S2: `acceptance/generated/despliegue.acceptance.test.ts` (workflow, jobs, permisos y concurrencia)
+- S3: `acceptance/generated/despliegue.acceptance.test.ts` (build_type, dominio y HTTPS)
+- S4: `acceptance/generated/despliegue.acceptance.test.ts` (check:build y orden del build)
+- S5: `acceptance/generated/despliegue.acceptance.test.ts` (colección encuentros vacía)
+- S6: `acceptance/generated/documento.acceptance.test.ts`
+- S7: `acceptance/generated/estructura.acceptance.test.ts`
+- S8: `acceptance/generated/estructura.acceptance.test.ts`
+- S9: `acceptance/generated/estructura.acceptance.test.ts`
+- S10: `acceptance/generated/navegacion.acceptance.test.ts`
+- S11: `acceptance/generated/navegacion.acceptance.test.ts`
+- S12: `acceptance/generated/navegacion.acceptance.test.ts`
+- S13: `acceptance/generated/coordinacion.acceptance.test.ts`
+- S14: `src/core/galeria.test.ts`, `tests/hardening/galeria.test.ts`, `acceptance/generated/galeria.acceptance.test.ts`
+- S15: `acceptance/generated/galeria.acceptance.test.ts`, `e2e/refactor-completo.spec.ts`
+- S16: `acceptance/generated/dudas.acceptance.test.ts`
+- S17: `acceptance/generated/encuentros.acceptance.test.ts`
+- S18: `acceptance/generated/inscripcion.acceptance.test.ts`
+- S19: `src/core/resenas.test.ts`, `acceptance/generated/comunidad.acceptance.test.ts`, `e2e/refactor-completo.spec.ts`
+- S20: `acceptance/generated/pie.acceptance.test.ts`
+- S21: `acceptance/generated/admin.acceptance.test.ts`
+- S22: `acceptance/generated/admin.acceptance.test.ts`
+- S23: `acceptance/generated/admin.acceptance.test.ts`, `acceptance/generated/sincronizacion.acceptance.test.ts`
+- S24: `acceptance/generated/admin.acceptance.test.ts`
+- S25: `acceptance/generated/admin.acceptance.test.ts`
+- S26: `acceptance/generated/admin.acceptance.test.ts`
+- S27: `acceptance/generated/oauth-auth.acceptance.test.ts`, `acceptance/generated/oauth-callback.acceptance.test.ts`
+- S28: `acceptance/generated/oauth-auth.acceptance.test.ts`
+- S29: `acceptance/generated/oauth-auth.acceptance.test.ts`
+- S30: `acceptance/generated/oauth-callback.acceptance.test.ts`
+- S31: `acceptance/generated/oauth-callback.acceptance.test.ts`
+- S32: `acceptance/generated/oauth-callback.acceptance.test.ts`
+- S33: `acceptance/generated/oauth-callback.acceptance.test.ts`
+- S34: `acceptance/generated/oauth-callback.acceptance.test.ts`
+- S35: `acceptance/generated/diseno.acceptance.test.ts`, `tests/hardening/fotos.test.ts`
+- S36: `acceptance/generated/diseno.acceptance.test.ts`
+- S37: `acceptance/generated/diseno.acceptance.test.ts`
+- S38: `acceptance/generated/diseno.acceptance.test.ts`, `e2e/refactor-completo.spec.ts`
+- S39: `acceptance/generated/diseno.acceptance.test.ts`
+- S40: `acceptance/generated/diseno.acceptance.test.ts`
+- S41: `acceptance/generated/diseno.acceptance.test.ts`
+- S42: `src/core/resenas.test.ts`, `acceptance/generated/diseno.acceptance.test.ts`
+- S43: `acceptance/generated/sincronizacion.acceptance.test.ts`, `e2e/refactor-completo.spec.ts`
+- S44: `acceptance/generated/sincronizacion.acceptance.test.ts`, `e2e/refactor-completo.spec.ts`
+- S45: `acceptance/generated/sincronizacion.acceptance.test.ts`
+- S46: `acceptance/generated/sincronizacion.acceptance.test.ts`, `e2e/refactor-completo.spec.ts`
+- S47: `acceptance/generated/sincronizacion.acceptance.test.ts`, `e2e/refactor-completo.spec.ts`
+- S48: `acceptance/generated/sincronizacion.acceptance.test.ts`, `e2e/refactor-completo.spec.ts`
+
 ## core
 
 - **Allowed edits**: `astro.config.mjs`, `scripts/check-build.mjs`, `.github/workflows/deploy.yml`, `src/content.config.ts`, `src/pages/index.astro`, `src/layouts/Layout.astro`, `public/admin/config.yml`, `public/admin/index.html`, `oauth-worker/src/index.js`, `src/core/`, `vitest.config.ts`, `package.json`, `package-lock.json`, `tsconfig.json`

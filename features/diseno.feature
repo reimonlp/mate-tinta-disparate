@@ -1,3 +1,7 @@
+# acceptance-mutation-manifest-begin
+# {"version":1,"tested_at":"2026-12-06T00:12:40.781826713Z","feature_name":"Diseño","feature_path":"features/diseno.feature","background_hash":"7397edeab0d4b1ac9bb49c989f233c8e7d329d7a00b6d9484690575a45f81ef6","implementation_hash":"sha256:ad460a0f95f8944e61bdf75d5b606861e8fb81c6f5f4fcadc43bc672462a7c3b","scenarios":[]}
+# acceptance-mutation-manifest-end
+
 Feature: Diseño
   El rediseño mejora composición, tipografía, espaciado y jerarquía sin
   abandonar la paleta actual ni cambiar textos, ids, orden ni comportamiento.

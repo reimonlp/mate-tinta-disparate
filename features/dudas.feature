@@ -1,3 +1,7 @@
+# acceptance-mutation-manifest-begin
+# {"version":1,"tested_at":"2026-12-06T00:14:49.418724969Z","feature_name":"Dudas","feature_path":"features/dudas.feature","background_hash":"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b","implementation_hash":"sha256:d2a75bdd4fa7e0d5c4cd8e80f62c55c443eb31d6ab7e939c42b276afccdcc9ce","scenarios":[]}
+# acceptance-mutation-manifest-end
+
 Feature: Dudas
   Las preguntas frecuentes se muestran como un acordeón ordenado por orden.
 

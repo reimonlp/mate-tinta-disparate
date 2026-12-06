@@ -1,40 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
-import fs from 'node:fs';
-import path from 'node:path';
+import { listarFotos } from '../adapters/fotos';
+import { altDeFoto } from '../core/galeria';
+import { ordenarPorOrden } from '../core/orden';
+import { duplicarParaBucle } from '../core/resenas';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Colecciones dinámicas
-const dudasEntries = await getCollection('dudas');
-const dudas = dudasEntries.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
-const dudasRendered = await Promise.all(dudas.map(async (d) => {
-  const { Content } = await render(d);
-  return { ...d, Content };
-}));
-
-const encuentrosEntries = await getCollection('encuentros');
-const encuentros = encuentrosEntries.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
-
-const comunidadEntries = await getCollection('comunidad');
-const comunidadRendered = await Promise.all(comunidadEntries.map(async (c) => {
-  const { Content } = await render(c);
-  return { ...c, Content };
-}));
-
-// Lectura dinámica de fotos
-const photosDir = path.join(process.cwd(), 'public/photos');
-let photos = [];
-if (fs.existsSync(photosDir)) {
-  const files = fs.readdirSync(photosDir);
-  photos = files
-    .filter(file => /\.(jpg|jpeg|png|webp|gif)$/i.test(file))
-    .sort((a, b) => b.localeCompare(a));
+async function conContenido<T extends Parameters<typeof render>[0]>(entradas: T[]) {
+  return Promise.all(entradas.map(async (entrada) => {
+    const { Content } = await render(entrada);
+    return { ...entrada, Content };
+  }));
 }
+
+const dudasRendered = await conContenido(ordenarPorOrden(await getCollection('dudas')));
+const encuentros = ordenarPorOrden(await getCollection('encuentros'));
+const comunidadRendered = await conContenido(await getCollection('comunidad'));
+
+// Fotos de respaldo cuando public/photos no tiene imágenes.
+const fotosDeRespaldo = [
+  { src: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80', alt: 'Alguien escribiendo a pluma sobre papel artesanal' },
+  { src: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80', alt: 'Libros antiguos abiertos sobre una mesa de madera' },
+  { src: 'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=800&q=80', alt: 'Persona leyendo un libro en un ambiente cálido' },
+  { src: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=80', alt: 'Mesa de taller con libros y mate' },
+];
+
+const photos = listarFotos();
 ---
 
 <Layout title="Mate, Tinta y Disparate — Encuentros de Lectura y Escritura">
+
+  <input type="checkbox" id="menu-cb" class="menu-cb" aria-label="Alternar el panel de navegación">
+  <label for="menu-cb" class="menu-overlay" aria-hidden="true"></label>
 
   <div class="hero-placeholder">
     <header id="main-hero" class="hero">
@@ -46,9 +46,7 @@ if (fs.existsSync(photosDir)) {
           <h1 class="display-font">Mate, Tinta<br><em>y Disparate</em></h1>
         </div>
       </div>
-      
-      <input type="checkbox" id="menu-cb" class="menu-cb">
-      <label for="menu-cb" class="menu-overlay" aria-hidden="true"></label>
+
       <label for="menu-cb" class="menu-toggle" aria-label="Abrir menú de navegación">
         <span></span><span></span><span></span>
       </label>
@@ -95,16 +93,13 @@ if (fs.existsSync(photosDir)) {
       {photos.length > 0 ? (
         photos.map(photo => (
           <div class="foto-item">
-            <img src={`${base}/photos/${photo}`} alt={`Registro fotográfico - ${photo}`} loading="lazy" />
+            <img src={`${base}/photos/${photo}`} alt={altDeFoto(photo)} loading="lazy" />
           </div>
         ))
       ) : (
-        <>
-          <div class="foto-item"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="Alguien escribiendo a pluma sobre papel artesanal" loading="lazy"></div>
-          <div class="foto-item"><img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80" alt="Libros antiguos abiertos sobre una mesa de madera" loading="lazy"></div>
-          <div class="foto-item"><img src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=800&q=80" alt="Persona leyendo un libro en un ambiente cálido" loading="lazy"></div>
-          <div class="foto-item"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=80" alt="Mesa de taller con libros y mate" loading="lazy"></div>
-        </>
+        fotosDeRespaldo.map(({ src, alt }) => (
+          <div class="foto-item"><img src={src} alt={alt} loading="lazy"></div>
+        ))
       )}
     </div>
   </section>
@@ -134,7 +129,7 @@ if (fs.existsSync(photosDir)) {
       {encuentros.map(enc => (
         <article class="card">
           <div class="map-container">
-            <iframe src={enc.data.map_iframe} width="100%" height="250" style="border:0; border-radius: 4px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src={enc.data.map_iframe} width="100%" height="250" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
           <h3>{enc.data.nombre}</h3>
           <ul class="card-data" aria-label={`Información de ${enc.data.nombre}`}>
@@ -157,19 +152,12 @@ if (fs.existsSync(photosDir)) {
     </article>
   </section>
 
-  <section id="comunidad" style="overflow-x: hidden;">
+  <section id="comunidad">
     <span class="section-label">05 · Comunidad</span>
     <h2>Lo que dicen</h2>
     <div class="resenas-container" aria-live="polite">
       <div class="resenas-track">
-        {comunidadRendered.map(resena => (
-          <div class="resena-card">
-            <div class="resena-texto"><resena.Content /></div>
-            <span class="resena-autor">{resena.data.autor}</span>
-          </div>
-        ))}
-        <!-- Duplicados para scroll infinito -->
-        {comunidadRendered.map(resena => (
+        {duplicarParaBucle(comunidadRendered).map(resena => (
           <div class="resena-card">
             <div class="resena-texto"><resena.Content /></div>
             <span class="resena-autor">{resena.data.autor}</span>
@@ -182,6 +170,8 @@ if (fs.existsSync(photosDir)) {
   <div id="visualizador" class="visualizador" role="dialog" aria-modal="true" aria-label="Visualizador de imagen"><span class="cerrar" title="Cerrar">&times;</span><img id="img-full" src="" alt="Imagen ampliada"></div>
 
   <script>
+    import { avanceDeCiclo, cantidadDeResenas } from '../core/resenas';
+
     // --- LÓGICA DE NAVEGACIÓN (IntersectionObserver) ---
     const hero = document.getElementById('main-hero');
     const placeholder = document.querySelector('.hero-placeholder');
@@ -253,6 +243,23 @@ if (fs.existsSync(photosDir)) {
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') cerrarVisor();
       });
+    }
+
+    // --- BUCLE DE RESEÑAS (R-VIS-08) ---
+    // El CSS anima la pista hasta --resenas-avance: el ancho de un juego completo
+    // (la mitad de la pista, que muestra el juego duplicado), sea cual sea la cantidad.
+    const pista = document.querySelector<HTMLElement>('.resenas-track');
+    if (pista) {
+      const tarjetas = pista.querySelectorAll<HTMLElement>('.resena-card');
+      const cantidad = cantidadDeResenas(tarjetas.length);
+      const actualizarAvance = () => {
+        if (cantidad === 0) return;
+        const ancho = tarjetas[0].getBoundingClientRect().width;
+        const separacion = parseFloat(getComputedStyle(pista).columnGap) || 0;
+        pista.style.setProperty('--resenas-avance', `${-avanceDeCiclo(cantidad, ancho, separacion)}px`);
+      };
+      actualizarAvance();
+      window.addEventListener('resize', actualizarAvance);
     }
 
     // --- MENÚ MÓVIL (Sincronización) ---
