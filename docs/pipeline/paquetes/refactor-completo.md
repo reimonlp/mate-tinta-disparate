@@ -70,6 +70,8 @@ D4 (2026-12-05, usuario): Opción C — entran el sitio público Astro, el admin
 
 D5 (2026-12-05, usuario): Se permite rediseño visual con la paleta de colores actual como restricción dura; el objetivo es mejorar la composición, la tipografía, el espaciado y la jerarquía sin abandonar esa paleta. Consecuencia aceptada: las mejoras se enumeran y especifican como reglas nuevas antes de los escenarios.
 
+D6 (2026-12-05, usuario): Alinear el Gherkin y la aceptación con el mensaje real de Decap: `{{collection}}` resuelve `label_singular`, así que los commits observados son «CMS: crear Duda "…"», «CMS: editar Encuentro "…"» y «CMS: eliminar Reseña "…"». Consecuencia aceptada: se actualizan `features/sincronizacion.feature`, el step de aceptación y el procedimiento QA; el spec y la UI del CMS no cambian.
+
 ## Artifacts
 
 - Gherkin: `features/despliegue.feature` (S1, S2, S3, S4, S5), `features/documento.feature` (S6), `features/estructura.feature` (S7, S8, S9), `features/navegacion.feature` (S10, S11, S12), `features/coordinacion.feature` (S13), `features/galeria.feature` (S14, S15), `features/dudas.feature` (S16), `features/encuentros.feature` (S17), `features/inscripcion.feature` (S18), `features/comunidad.feature` (S19, S42), `features/pie.feature` (S20), `features/admin.feature` (S21, S22, S23, S24, S25, S26, S45), `features/oauth-auth.feature` (S27, S28, S29, S46), `features/oauth-callback.feature` (S30, S31, S32, S33, S34), `features/diseno.feature` (S35, S36, S37, S38, S39, S40, S41), `features/sincronizacion.feature` (S43, S44, S47, S48)
