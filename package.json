@@ -14,6 +14,7 @@
     "test": "npm run check:arch && npm run acceptance:generate && vitest run --project unit --project props --project acceptance",
     "acceptance:generate": "bdd-pipeline generate",
     "acceptance": "npm run acceptance:generate && vitest run --project acceptance",
+    "qa": "playwright test",
     "test:unit": "vitest run --project unit",
     "test:props": "vitest run --project props",
     "check:arch": "node scripts/check-arch.mjs"
